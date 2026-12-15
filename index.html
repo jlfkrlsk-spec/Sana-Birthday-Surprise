@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sana ❤️</title>
+<style>
+:root{--pink:#ff78a8;--gold:#ffd27a;--cream:#fff1e7;--ink:#260f30}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at 50% 15%,#56305e,#1a0b20 70%);color:#fff;overflow-x:hidden}
+button{font:600 1rem system-ui;border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,#ff7b9f,#ffc36b);color:#351327;cursor:pointer;box-shadow:0 8px 25px #0004}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:30px 18px;text-align:center;position:relative;overflow:hidden}.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2.4rem,10vw,4.7rem);line-height:1.05;margin:12px 0;color:#fff0d7}h2{font-size:clamp(2rem,8vw,3rem);color:#ffd28a;margin:12px 0}p{font:1.08rem/1.7 system-ui;max-width:650px;color:#f8dce8}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:#ffb7cf;font:600 .8rem system-ui}.heart{font-size:100px;filter:drop-shadow(0 0 25px #ff4f91);animation:beat 1.2s infinite}@keyframes beat{50%{transform:scale(1.15)}}
+.spark{position:absolute;top:-20px;color:#ffd27a;animation:fall linear infinite;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:.1}}
+.card{width:min(100%,650px);padding:28px 22px;border:1px solid #ffd27a66;border-radius:24px;background:#ffffff10;backdrop-filter:blur(8px);box-shadow:0 18px 55px #0005}
+input{width:min(100%,330px);padding:15px;border-radius:12px;border:1px solid #ffc6dc;background:#fff;color:#34202b;font-size:1rem;margin:12px}
+.small{font: .9rem system-ui;color:#eacbd8}.nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px auto;max-width:520px}.photo{height:180px;border:2px dashed #ffc6dc;border-radius:18px;display:grid;place-items:center;background:#ffffff12;color:#ffd7e4;font: .9rem system-ui;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.balloons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px auto}.balloon{width:82px;height:105px;border-radius:50% 50% 45% 45%;background:linear-gradient(135deg,#ffb5d0,#e94d8c);box-shadow:inset -10px -10px 18px #a7195366,0 0 20px #ff8cb466;position:relative;cursor:pointer;animation:float 2.4s ease-in-out infinite}.balloon:nth-child(2n){background:linear-gradient(135deg,#ffe1a0,#f4a93f);animation-delay:.4s}.balloon:after{content:"";position:absolute;bottom:-22px;left:40px;width:1px;height:25px;background:#ffe2e9}.balloon span{position:absolute;inset:0;display:grid;place-items:center;color:#511b38;font:700 1.4rem system-ui}@keyframes float{50%{transform:translateY(-13px)}}
+.cake{font-size:100px;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.letter{background:repeating-linear-gradient(#fff2d9 0 37px,#ead9b6 38px 39px);color:#392b28;border-radius:18px;padding:26px;text-align:left;box-shadow:0 12px 35px #0005;font:1.05rem/1.9 system-ui}.letter p{color:#392b28;font:inherit}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font: .8rem system-ui;color:#fff9}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<section class="screen active" id="s0"><div class="card"><div class="kicker">a little something, for you</div><div class="heart">💗</div><h2>Only for Sana</h2><p>There is a little world made just for you. Enter the secret word to begin.</p><input id="pass" type="password" placeholder="Your secret password"><br><button onclick="unlock()">Unlock my surprise ✨</button><div class="small" id="err"></div></div></section>
+<section class="screen" id="s1"><div><div class="kicker">today is all about you</div><h1>HAPPY<br>BIRTHDAY</h1><h2 style="font-family:cursive">Sana Bagawan!</h2><div style="font-size:70px">🐱🌷</div><p>Twenty looks beautiful on you. May your day be as lovely as your heart.</p><button onclick="go(2)">Start the surprise ❤️</button></div></section>
+<section class="screen" id="s2"><div class="card"><div class="kicker">little pieces of happiness</div><h2>Our Memories 📸</h2><p>Add Sana's photos here after uploading them to the repository in a folder named <b>photos</b>.</p><div class="gallery"><div class="photo"><img src="photos/sana1.jpg" onerror="this.remove();this.parentNode.textContent='Add photos/sana1.jpg'"></div><div class="photo"><img src="photos/sana2.jpg" onerror="this.remove();this.parentNode.textContent='Add photos/sana2.jpg'"></div><div class="photo"><img src="photos/sana3.jpg" onerror="this.remove();this.parentNode.textContent='Add photos/sana3.jpg'"></div><div class="photo"><img src="photos/sana4.jpg" onerror="this.remove();this.parentNode.textContent='Add photos/sana4.jpg'"></div></div><button onclick="go(3)">Next surprise ✨</button></div></section>
+<section class="screen" id="s3"><div class="card"><div class="kicker">five things that make you special</div><h2>Pop a balloon 🎈</h2><p>Tap each balloon to reveal a reason.</p><div class="balloons">
+<div class="balloon" onclick="reason(0,this)"><span>1</span></div><div class="balloon" onclick="reason(1,this)"><span>2</span></div><div class="balloon" onclick="reason(2,this)"><span>3</span></div><div class="balloon" onclick="reason(3,this)"><span>4</span></div><div class="balloon" onclick="reason(4,this)"><span>5</span></div></div><p id="reasonText">Choose a balloon, Sana 💗</p><button onclick="go(4)">Next ❤️</button></div></section>
+<section class="screen" id="s4"><div class="card"><div class="kicker">make a wish</div><h2>Strawberry Blush 🍓</h2><div class="cake">🎂</div><p>Twenty candles, a thousand wishes, and all the happiness in the world for you.</p><button onclick="this.textContent='Wish made! ✨';confetti()">Make a wish</button><div class="nav"><button onclick="go(5)">Open your letter 💌</button></div></div></section>
+<section class="screen" id="s5"><div class="card"><div class="kicker">one last thing, Sana...</div><h2>A letter from Julfikar</h2><div class="letter"><b>Dear Sana Bagawan,</b><p>Happy 20th Birthday! ❤️</p><p>I don't know how to express how special you are to me. You bring happiness to my life in ways you probably don't even realise. Your smile makes my day better, and talking to you makes even ordinary moments feel special.</p><p>I may not always have the perfect words, but I genuinely wish to see you happy. You deserve all the love, happiness and beautiful moments in this world.</p><p>Thank you for being such a wonderful person. Never stop smiling, never stop being yourself, and may this new chapter bring you endless reasons to smile.</p><p style="text-align:right;color:#a36b32"><b>With all my love,<br>— Julfikar ❤️</b></p></div><p>Made with love, just for you.</p><button onclick="go(1)">Replay the surprise ↻</button></div></section>
+<div id="toast">A little birthday universe by Julfikar ❤️</div>
+<script>
+const SECRET='Sana20Love'; // Change this before publishing
+const reasons=['Your beautiful smile brightens my day.','Your kind heart makes you special.','You make ordinary moments memorable.','Your strength and courage inspire me.','You are simply one of a kind.'];
+function unlock(){if(document.getElementById('pass').value===SECRET){go(1)}else{document.getElementById('err').textContent='That is not the secret word. Try again 💗'}}
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);confetti(12)}
+function reason(i,el){document.getElementById('reasonText').textContent=reasons[i];el.style.transform='scale(.0)';el.style.opacity='0';setTimeout(()=>el.style.visibility='hidden',220);confetti(18)}
+function confetti(count=35){for(let i=0;i<count;i++){let e=document.createElement('span');e.className='spark';e.textContent=['✦','❤','✧','•'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*3)+'s';e.style.fontSize=(10+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}}
+confetti(45);
+</script>
+</body></html>
